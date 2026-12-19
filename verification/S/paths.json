@@ -1,0 +1,10 @@
+[
+  "mathlib/.lake/build/lib/lean",
+  "plausible/.lake/build/lib/lean",
+  "LeanSearchClient/.lake/build/lib/lean",
+  "importGraph/.lake/build/lib/lean",
+  "proofwidgets/.lake/build/lib/lean",
+  "aesop/.lake/build/lib/lean",
+  "Qq/.lake/build/lib/lean",
+  "batteries/.lake/build/lib/lean"
+]

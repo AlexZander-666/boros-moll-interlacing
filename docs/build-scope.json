@@ -1,0 +1,8 @@
+{
+  "historical_clean_builds": {"finite_and_shared": 324, "additional_analytic": 65, "final": 1},
+  "historical_kernel_replays": 390,
+  "source_and_import_closure_matched": true,
+  "release_checkout_full_rebuild": false,
+  "release_checkout_fresh_compilation_and_replay": ["Final"],
+  "release_checkout_object_digest_matched": true
+}

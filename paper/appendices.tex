@@ -1,0 +1,10 @@
+% Plain-text appendices only. Support both a flat source bundle and this tree.
+\IfFileExists{witness.txt}{\def\datadir{}}{\def\datadir{../verification/certificates/}}
+\def\tablefile#1#2{%
+  \immediate\pdfobj stream attr {/Type /EmbeddedFile} file {\datadir#1}%
+  \immediate\pdfobj{<< /Type /Filespec /F (#1) /EF << /F \the\pdflastobj\space 0 R >> >>}%
+  \edef#2{\the\pdflastobj\space 0 R}}
+\tablefile{rational_intervals.txt}{\intervalfile}
+\tablefile{witness.txt}{\witnessfile}
+\pdfnames{/EmbeddedFiles << /Names [(rational_intervals.txt) \intervalfile\space
+ (witness.txt) \witnessfile] >>}

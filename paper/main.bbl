@@ -1,0 +1,68 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BM99}
+George Boros and Victor~H. Moll, \emph{An integral hidden in {Gradshteyn} and
+  {Ryzhik}}, Journal of Computational and Applied Mathematics \textbf{106}
+  (1999), 361--368.
+
+\bibitem{BMU99}
+\bysame, \emph{A sequence of unimodal polynomials}, Journal of Mathematical
+  Analysis and Applications \textbf{237} (1999), 272--287.
+
+\bibitem{Branden11}
+Petter Br{\"a}nd{\'e}n, \emph{Iterated sequences and the geometry of zeros},
+  Journal f{\"u}r die reine und angewandte Mathematik \textbf{658} (2011),
+  115--131.
+
+\bibitem{CYZ18}
+Herman Z.~Q. Chen, Arthur L.~B. Yang, and Philip~B. Zhang, \emph{The
+  real-rootedness of generalized {Narayana} polynomials related to the
+  {Boros--Moll} polynomials}, Rocky Mountain Journal of Mathematics \textbf{48}
+  (2018), no.~1, 107--119.
+
+\bibitem{CDY13}
+William Y.~C. Chen, Donna Q.~J. Dou, and Arthur L.~B. Yang,
+  \emph{{Br{\"a}nd{\'e}n}'s conjectures on the {Boros--Moll} polynomials},
+  International Mathematics Research Notices \textbf{2013} (2013), no.~20,
+  4819--4828.
+
+\bibitem{CWX11}
+William Y.~C. Chen, Larry X.~W. Wang, and Ernest X.~W. Xia, \emph{Interlacing
+  log-concavity of the {Boros--Moll} polynomials}, Pacific Journal of
+  Mathematics \textbf{254} (2011), no.~1, 89--99.
+
+\bibitem{KMS09}
+Vladimir~P. Kostov, Andrei Mart{\'i}nez-Finkelshtein, and Boris~Z. Shapiro,
+  \emph{{Narayana} numbers and {Schur--Szeg{\H o}} composition}, Journal of
+  Approximation Theory \textbf{161} (2009), no.~2, 464--476.
+
+\bibitem{LW07}
+Lily~L. Liu and Yi~Wang, \emph{A unified approach to polynomial sequences with
+  only real zeros}, Advances in Applied Mathematics \textbf{38} (2007), no.~4,
+  542--560.
+
+\bibitem{XZZ26}
+Matthew H.~Y. Xie, Candice X.~T. Zhang, and Philip~B. Zhang, \emph{A unified
+  approach to infinite log-concavity of combinatorial sequences},
+  \href{https://arxiv.org/abs/2610.12237v1}{arXiv:2610.12237v1} [math.CO],
+  2026.
+
+\bibitem{XZ26}
+Matthew H.~Y. Xie and Philip~B. Zhang, \emph{Infinite log-concavity of the
+  {Boros--Moll} sequences},
+  \href{https://arxiv.org/abs/2609.20653v1}{arXiv:2609.20653v1} [math.CO],
+  2026.
+
+\bibitem{Zhao24}
+James Jing~Yu Zhao, \emph{The interlacing properties of generalized {Narayana}
+  polynomials}, Contributions to Discrete Mathematics \textbf{19} (2024),
+  no.~3, 27--35.
+
+\end{thebibliography}

@@ -1,0 +1,428 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,textwidth=155mm,textheight=239mm,centering]{geometry}
+\usepackage{amssymb,booktabs,microtype}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Strict Interlacing of Consecutive First Turán Transforms of the Boros–Moll Polynomials},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\input{appendices}
+\title[Consecutive Boros--Moll transforms]{Strict Interlacing of Consecutive First Tur\'an Transforms of the Boros--Moll Polynomials}
+\author{Bowen Zuo}
+\address{East China University of Science and Technology, Shanghai, China}
+\email{blackwhitez246@gmail.com}
+\author{Xiaojuan Luo}
+\address{East China University of Science and Technology, Shanghai, China}
+\email{luoxj@ecust.edu.cn}
+\thanks{Xiaojuan Luo is the corresponding author.}
+\date{19 December 2026, version 1.0.0}
+\subjclass[2020]{Primary 26C10. Secondary 05A20, 33C45, 68V15}
+\keywords{Boros--Moll polynomials, Tur\'an transform, strict interlacing, Jacobi polynomials, computer-assisted proof}
+\begin{abstract}
+Let $M_n$ generate the first log-concavity transform of the coefficients of
+the $n$th Boros--Moll polynomial. We prove that the zeros of $M_{n+1}$
+strictly separate those of $M_n$, with a further zero on either side, for
+every $n\ge1$. In angular coordinates we compare the derivative of the
+old row and a difference of two consecutive rows. Both occur as second
+coordinates of vectors with a common first coordinate. An integral
+representation in terms of Jacobi and Legendre polynomials puts the
+vectors inside the same open disc tangent to the origin. This yields the
+sign at every old zero for $n\ge513$. Rational inequalities certify the
+uniform estimates and root isolation supplies the initial rows.
+A Lean formalization establishes the statement directly from the binomial sum.
+\end{abstract}
+\maketitle
+
+\section{The adjacent-degree problem}
+The Boros--Moll polynomials arise in the evaluation of a quartic integral
+\cite{BM99,BMU99}. For $0\le i\le n$ write
+\begin{equation}\label{coeff}
+ d_i(n)=4^{-n}\sum_{k=i}^n 2^k
+ \binom{2n-2k}{n-k}\binom{n+k}{k}\binom{k}{i}.
+\end{equation}
+Extend the row by zero at every other integer. With $n$ understood, put
+\[
+ m_i=d_i(n)^2-d_{i-1}(n)d_{i+1}(n),\qquad M_n(X)=\sum_{i=0}^n m_i X^i.
+\]
+In particular $m_0=d_0(n)^2>0$ and $m_n=d_n(n)^2>0$.
+The index $n$ changes the input row. We apply the transform just once.
+
+\begin{theorem}\label{main}
+For every integer $n\ge1$, $M_n$ has exactly $n$ simple negative zeros.
+In increasing order these satisfy
+\[
+ \mu_{n+1,j}<\mu_{n,j}<\mu_{n+1,j+1}\qquad(1\le j\le n).
+\]
+\end{theorem}
+
+\subsection{Relation to earlier results}
+Chen, Yang and Zhang \cite{CYZ18} asked whether $M_n$ is real-rooted.
+Xie and Zhang \cite[Theorem~1.1]{XZ26} proved that its zeros are simple
+and negative and alternate with the zeros $\eta_{n,j}$ of
+\[
+ N_n(X)=\sum_{i=0}^n\frac{1}{i+1}\binom ni\binom{n+1}i X^i,
+ \qquad
+ \mu_{n,1}<\eta_{n,1}<\dots<\mu_{n,n}<\eta_{n,n}<0 .
+\]
+Their Corollary~1.2 uses Br\"and\'en's preservation theorem
+\cite[Section~3]{Branden11} to settle infinite log-concavity.
+That iteration holds the degree fixed. The generalized Narayana comparisons in \cite{Zhao24} concern a different family. The comparison in
+Theorem~\ref{main} is between $M_n$ and $M_{n+1}$.
+
+There is a simple obstruction to chaining the known orders. The zeros
+of $N_1,N_2$ are $-1$ and $(-3\pm\sqrt5)/2$, respectively. The
+hypothetical rows with zeros $-5$ and $-4,-1$ obey both same-degree
+orders, yet $-5$ lies to the left of both zeros of the second row.
+Thus even strict separation of consecutive Narayana rows cannot by
+itself bridge the two comparisons. This example concerns only the
+order data. The proof below uses the actual weights in \eqref{coeff}.
+
+The interlacing log-concavity of Chen, Wang and Xia
+\cite[Theorem~2.1]{CWX11} orders ratios of adjacent coefficients $d_i(n)$.
+Chen, Dou and Yang \cite{CDY13} prove Sturm properties for the two
+arrays $d_i(n)/i!$ and $d_i(n)/(i+2)!$. Neither array is $(m_i)$.
+We use a sign test of the kind familiar from recurrence criteria for
+interlacing \cite{LW07}. Here the sign follows from uniform bounds on
+two integrals, without a three-term recurrence for $M_n$. We make no
+claim of priority.
+
+\subsection{Order of the argument}
+Set
+\[
+ y=\sin^2(\phi/2),\quad x=\cos\phi,\quad r=\sin\phi,\quad
+ t=\tan(\phi/2),\qquad 0<\phi<\pi.
+\]
+Use the positive scale
+\[
+ R_n=\frac{2^{5n+1}(2n)!(n!)^2}{(4n+1)!},\qquad
+ G_n(\phi)=\frac{R_n^2}{\pi}\sum_{i=0}^n(-1)^i m_i y^i(1-y)^{n-i}.
+\]
+In the interior this is $R_n^2(1-y)^n M_n(-t^2)/\pi$.
+The finite sum gives the continuous extension to both endpoints, with
+signs $+$ and $(-1)^n$. The map $\phi\mapsto-t^2$ is strictly decreasing.
+
+Suppose first that $M_n$ has $n$ simple negative zeros $-t_j^2$, $t_j>0$.
+Coefficient comparison in the product factorization gives
+\[
+ \sum_j t_j^{-2}=\frac{m_1}{m_0}\le(d_1/d_0)^2\le n^2,\qquad
+ \sum_j t_j^2=\frac{m_{n-1}}{m_n}\le(d_{n-1}/d_n)^2=(n+1/2)^2.
+\]
+Indeed $d_1/d_0$ is a weighted mean of $k$ in \eqref{coeff}, and the
+terms $k=n,n-1$ give the second ratio. Thus $1/n\le t_j\le n+1/2$.
+Since $2t/(1+t^2)$ increases up to $1$ and then decreases, the two
+endpoint values give $nr>1.99$ at every zero when $n\ge513$.
+
+We will prove $G_n'G_{n+1}>0$ at these zeros. In increasing angular
+order the derivative signs are $(-1)^j$, starting with a negative sign.
+Together with the endpoint signs of $G_{n+1}$ this puts one new zero in
+each of the $n+1$ open gaps, including the outer two. The degree forces
+simplicity and uniqueness. Reversing both lists gives precisely the
+inequalities in Theorem~\ref{main}. The initial rows will be treated
+separately in Section~\ref{finite}.
+
+\section{An integral for two adjacent rows}\label{integral}
+We first record the known one-variable moment formula
+\cite[Lemma~3.2, (3.5)--(3.6)]{XZZ26}. The derivation below also
+identifies its normalization with the reversed moments of
+\cite[Lemma~3.1]{XZ26}.
+\begin{lemma}\label{mom}
+For $0\le i\le n$,
+\[
+ R_n d_i(n)=\binom ni K_{n,i},\qquad
+ K_{n,i}=\int_0^1 s^{-1/2}(1-s)^{n+i}(1+s)^{n-i}\,ds.
+\]
+\end{lemma}
+\begin{proof}
+Let $s$ have beta density with parameters $1/2,2n+1$, and put
+$H=(1+s)/(1-s)$. For $0\le j\le n$ the beta integral gives
+\[
+ \mathbb E(H-1)^j=2^j\frac{(1/2)_j}{(2n)^{\underline j}},
+\]
+where the numerator uses a rising factorial and the denominator a
+falling one. Expand $d_n\mathbb E(H+X)^n$ in powers of $1+X$.
+The coefficient of $(1+X)^{n-j}$ is
+\[
+ 2^{-n}\binom{2n}n\binom nj
+ \frac{2^j(1/2)_j}{(2n)^{\underline j}}
+ =4^{-n}2^{n-j}\binom{2j}j\binom{2n-j}{n-j}.
+\]
+Thus the coefficient of $X^i$ is $d_i(n)$. In the same expectation
+it is $d_n\binom ni K_{n,i}/\mathrm B(1/2,2n+1)$. Evaluating the
+beta factor gives $\mathrm B(1/2,2n+1)/d_n=R_n$.
+\end{proof}
+
+Put $s=\tanh p$ as in \cite[(3.6)]{XZZ26}, with their integration
+variable equal to $2p$. Write
+\[
+ g(p)=\sqrt{p/\tanh p}\,\sech^2p,\quad g(0)=1,\qquad
+ K_{n,i}=\int_0^\infty g(p)\sech^{2n}p\,e^{-2ip}\frac{dp}{\sqrt p}.
+\]
+Here $i$ in the exponential is the integer index. Use $p,q$ for the two
+copies of this integral in a product. Set
+\begin{align*}
+ v&=p+q,& z&=|p-q|/v,& A&=(1+z^2)/2,& E&=\cosh(2zv)-1,\\
+ D&=\sech^2p\,\sech^2q,& T&=1-y+ye^{-2v},& W&=DT.
+\end{align*}
+By symmetry take $z=\sin\theta$, $p=(1+z)v/2$, $q=(1-z)v/2$.
+Then $p^2+q^2=Av^2$. Let $\mathbb E_\theta$ denote the uniform
+probability average on $[0,\pi/2]$. On the half $p>q$ the Jacobian
+is $v\cos\theta/2=\sqrt{pq}$, so the two halves together contribute
+$\pi\,dv$ times this probability measure. The omitted boundaries have
+measure zero. Define
+\[
+ \phi_v=2\arctan(e^{-v}t),\qquad r_v=\sin\phi_v,\quad x_v=\cos\phi_v,
+ \qquad h=r_v/r=e^{-v}/T .
+\]
+
+Write $L_n(\psi)=P_n(\cos\psi)$ for the Legendre polynomial and
+$C_n(\psi)=P_n^{(1,1)}(\cos\psi)/(n+1)$ in the usual Jacobi normalization.
+For $u=\sin^2(\psi/2)$ their finite expansions are
+\begin{align}
+ L_n(\psi)&=\sum_{i=0}^n\binom ni^2(-u)^i(1-u)^{n-i},\nonumber\\
+ C_n(\psi)&=\sum_{i=0}^n\left[\binom ni^2-\binom n{i-1}\binom n{i+1}\right]
+ (-u)^i(1-u)^{n-i}.\label{jac}
+\end{align}
+Indeed the bracket is $\binom{n+1}i\binom{n+1}{i+1}/(n+1)$,
+the Narayana coefficient (see also \cite{KMS09}). These identities also follow by Leibniz's
+rule applied to the shifted Rodrigues expressions
+$[u(1-u)]^{-\alpha}(d/du)^n[u^{n+\alpha}(1-u)^{n+\alpha}]
+/((n+\alpha)!)$ for $\alpha=0,1$.
+
+\begin{proposition}\label{product}
+With $C=C_n$, $L=L_n$ and $S=(1+E)C(\phi_v)-E L(\phi_v)$, one has
+\[
+ G_n=\mathbb E_\theta\int_0^\infty g(p)g(q)W^n S\,dv .
+\]
+The same identity holds at $n+1$ with the same $D,T,E,\phi_v$.
+\end{proposition}
+\begin{proof}
+The square term in $R_n^2 m_i$ contributes the exponential $e^{-2iv}$
+with index $i$. For the adjacent product there is an extra factor
+$e^{2(p-q)}$. Averaging over the two orders gives $1+E$.
+All products before subtraction are integrable by Lemma~\ref{mom},
+and the two absent products at $i=0,n$ have zero binomial prefactor.
+In \eqref{jac} use $u=ye^{-2v}/T$, so that $1-u=(1-y)/T$.
+The resulting factor $T^n$ combines with $D^n$ to give $W^n$.
+The Jacobian cancels the factor $1/\pi$ in $G_n$.
+\end{proof}
+This symmetrization is also visible in the proof of
+\cite[Lemma~3.2]{XZ26}. With their two variables $e^{2p},e^{2q}$,
+the squared difference divided by twice the product is exactly $E$.
+Here the resulting combination of two polynomial kernels permits a
+comparison at a zero of $G_n$ itself.
+
+\section{A common comparison vector}\label{compare}
+Primes on angular functions denote differentiation in their angle.
+For $C=C_n$ and $L=L_n$, at an angle $\psi$ with $s=\sin\psi$,
+$d=\cos\psi$, the identities required below are
+\begin{align}
+ C''+3\cot\psi\, C'+n(n+3)C&=0,\nonumber\\
+ L&=(1+ns^2/2)C+dsC'/2,\label{CL}\\
+ L'&=-n(n+1)dsC/2+(n+1)s^2C'/2,\nonumber\\
+ C_{n+1}&=dC+sC'/(n+3),\qquad L_{n+1}=dL+sL'/(n+1).\nonumber
+\end{align}
+For completeness, write $F_{n,\alpha}$ for the shifted Rodrigues
+polynomial above. Its coefficients about $u=0$ are
+\[
+ f_j=(-1)^j\binom nj\prod_{a=1}^j\frac{n+2\alpha+a}{\alpha+a}.
+\]
+This follows by expanding the Rodrigues formula (for $\alpha=1$ divide
+the differentiated expression by $u(1-u)$). Successive coefficients
+give
+\[
+ u(1-u)F''+(\alpha+1)(1-2u)F'+n(n+2\alpha+1)F=0
+\]
+in the variable $u$. For $F=F_{n,\alpha}$ the coefficient of $u^j$ in
+$(1-2u)F+2u(1-u)F'/(n+2\alpha+1)$ is
+\[
+ (1+2j/(n+2\alpha+1))f_j
+ -(2+2(j-1)/(n+2\alpha+1))f_{j-1},
+\]
+which is the displayed product formula at $n+1$, with out-of-range
+coefficients zero. Also $dL_{n+1}/du=-(n+1)(n+2)C_n$ by the same
+products. For clarity write $P_j$ for the Legendre polynomial in the algebraic
+variable $d$ and $\mathcal C(d)=C_n(\psi)$. The last derivative identity
+reads $P_{n+1}'=(n+1)(n+2)\mathcal C/2$, now with algebraic primes.
+The degree shift and the Legendre equation give
+\[
+ P_n=dP_{n+1}+\frac{1-d^2}{n+1}P_{n+1}',\qquad
+ P_{n+1}=d\mathcal C-\tfrac12(1-d^2)\mathcal C'.
+\]
+Indeed differentiate $P_{n+1}=dP_n-(1-d^2)P_n'/(n+1)$ and eliminate
+$P_n''$ to obtain the first identity. For the second, substitute the
+formula for $P_{n+1}'$ into the Legendre equation of degree $n+1$.
+Combining the two identities gives the second line of \eqref{CL}.
+Angular differentiation then gives the third.
+
+Put $\nu=\sqrt{n(n+3)}$ and evaluate at $\psi=\phi_v$. Use column vectors
+\[
+ Y=(C,C'/\nu),\quad Y_0=Y|_{v=0},\qquad J=(S,S'/\nu),
+\]
+where $E$ is held fixed in $S'$. The initial vector is nonzero by
+uniqueness for the differential equation in the open interval, since
+$C_n(0)=1$. By \eqref{CL}, $J=(I+EB)Y$ with
+\[
+ B=\diag(0,1)-\frac{\nu r_v}{2}
+ \diag(1,(n+1)/\nu)
+ \begin{pmatrix}r_v&x_v\\-x_v&r_v\end{pmatrix}
+ \diag(n/\nu,1).
+\]
+The middle matrix is orthogonal and $n,n+1\le\nu$. Thus
+$\|B\|\le1+\nu r_v/2$ and
+$2|L'|/((n+1)\nu)\le r_v|Y|$.
+
+Consider now
+\begin{equation}\label{vectors}
+ \left(G_n,\frac{G_n'}{\nu}\right),\qquad
+ \left(G_n,\frac{n+3}{\nu r}(G_{n+1}-xG_n)\right).
+\end{equation}
+From this point through Section~\ref{est:large} we divide all these
+vectors, including $Y_0,Y,J$ and their component expressions, by the
+\emph{same} initial length $|Y_0|$. All derivatives are taken before
+this normalization. If, after the same positive rescaling, each vector in
+\eqref{vectors} lies in the open disc of centre $Z$ and radius $|Z|$,
+each has positive scalar product with $Z$, by expanding the squared
+distance. At a zero of $G_n$ both are vertical, so their second
+coordinates must be nonzero and have the same sign.
+
+To compute their integrands, note that
+$\partial_\phi\phi_v=h$ and $\partial_\phi\log T=-r_v\sinh v$.
+For the second vector apply the two degree shifts in \eqref{CL} to
+$S$. The change in derivative denominator contributes
+$-(2E/(n+1))L'$ after extracting the factor $r_v/(n+3)$.
+This gives the formulas below. The integral for the derivative can
+also be obtained by differentiating the original finite sum of products
+of moments before the change of coordinates. We will use
+\[
+ Wh=De^{-v},\qquad |Wx_v-x|\le Av^2+2yv,\qquad
+ (n+3)/\nu<1.003\quad(n\ge513).
+\]
+Indeed $Wx_v=D(1-y-ye^{-2v})$, and $1-D\le p^2+q^2$ by
+$\tanh s\le s$ for $s\ge0$.
+
+\input{estimates}
+
+\section{Finite verification and completion}\label{finite}
+\begin{lemma}\label{base}
+The rows of degrees $1$ through $513$ have only simple negative zeros,
+and the inequalities of Theorem~\ref{main} hold for $1\le n\le512$.
+\end{lemma}
+\begin{proof}
+We describe the certificate and the exact tests used to verify it.
+Let $Q=2^{52}$. Each line of \texttt{rational\_intervals.txt} contains
+$n$ and $n$ ordered pairs of integers $(a_{n,j},b_{n,j})$. The map
+$\xi(p)=(p-Q)/(p+Q)$ increases from $-\infty$ to $0$ on $(-Q,Q)$.
+The following tests all pass, with $1\le j\le n$ wherever defined:
+\begin{align*}
+ -Q&<a_{n,j}<b_{n,j}<Q,\qquad b_{n,j}<a_{n,j+1}\quad(j<n),\\
+ b_{n+1,j}&<a_{n,j}<b_{n,j}<a_{n+1,j+1}\qquad(n\le512),\\
+ \operatorname{sgn}M_n(\xi(a_{n,j}))&=(-1)^{n-j+1}
+ =-\operatorname{sgn}M_n(\xi(b_{n,j})).
+\end{align*}
+For the last test the checker forms the polynomial with coefficients
+$4^nd_i(n)$ by Horner evaluation at $1+X$ of the polynomial
+\[
+ \sum_{k=0}^n 2^k\binom{2n-2k}{n-k}\binom{n+k}k X^k.
+\]
+It forms the integer Tur\'an differences and divides by their positive
+greatest common divisor. This leaves every sign unchanged.
+
+At an endpoint let $z=\xi(p)$. If $|z|>1$, evaluate the reversed
+polynomial at $1/z$ and multiply its sign by $(-1)^n$. Thus the
+evaluation argument $a/b$ always has $b>0$, $|a|\le b$. At each step
+of Horner evaluation replace $va/b$ by $\lfloor va/b\rfloor$. This
+adds an error of magnitude less than one and multiplies the previous
+error by at most one in magnitude. Hence a final integer of magnitude
+greater than $n$ certifies the sign. In every other case evaluate the
+original polynomial homogeneously with denominator $(p+Q)^n$.
+All operations in these tests are integer operations.
+
+The $2\sum_{n=1}^{513}n=263682$ signs give a zero in each open interval.
+The intervals within one row are disjoint and their number equals the
+degree. This proves simplicity, exhausts the roots and makes the
+cross-row inequalities strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{base} supplies row $513$. Suppose $n\ge513$ and row $n$
+has $n$ distinct negative zeros. The bound $nr>1.99$ from Section~1
+holds at each corresponding angle. Propositions~\ref{est:first}
+and~\ref{est:second} cover $0<y<1$, including $y=1/4$.
+The disc argument applied to \eqref{vectors} gives $G_n'G_{n+1}>0$
+there at every old zero. The alternating signs and endpoint argument
+of Section~1 give the new row and all its strict inequalities with
+the old one. Induction completes the proof.
+\end{proof}
+
+\section{Formal statement and reproducibility}
+Two plain-text data files accompany the proof. The files
+\texttt{rational\_intervals.txt} and \texttt{witness.txt} are available
+in the PDF attachments panel or with
+\texttt{pdfdetach -saveall main.pdf}. Their formats and the arithmetic
+tests are specified in Sections~\ref{est:small} and~\ref{finite}.
+The companion source package gives two ways to check the computer-assisted
+parts. From the \texttt{verification} directory run
+\begin{verbatim}
+python3 -IB check.py
+python3 -B certificates/finite.py
+python3 -B certificates/exact.py
+\end{verbatim}
+The first command checks the inventory and build index. The other two
+verify Lemma~\ref{base} and the polynomial witnesses in
+Section~\ref{est:small}, respectively. They require only Python's
+standard library and reject optimized execution. The entries of the
+witness file serve as proposed rational inequalities. Their method of
+discovery is irrelevant to the tests.
+
+In Lean, \texttt{BorosMoll.adjacent\_strict} proves \texttt{Problem}
+from the binomial definition in \texttt{Boros.lean}. An empty sum handles
+$i>n$, and a separate branch at $i=0$ gives the lower boundary value.
+The predicate \texttt{Rows} requires strict increase, negativity and an
+equivalence between being a real zero and belonging to the list.
+For $i$ in \texttt{Fin n}, the maps \texttt{castSucc} and \texttt{succ}
+give positions $i$ and $i+1$ in the longer zero-based list.
+The theorem \texttt{BorosMoll.original\_coefficients\_and\_roots}
+adds the degrees and multiplicity one for both rows. The degree count
+also excludes any further complex zeros.
+
+The finite proof enters through \texttt{Join512}, the uniform
+step through \texttt{CombineMoments}, and the multiplicity argument
+through \texttt{SimpleBM}. No hypothesis in either final declaration
+asserts the success of a Python computation. The source manifest pins
+390 local modules. The recorded build used Lean 4.33.1 on AArch64
+Linux with precompiled external libraries. The 324 finite and shared
+modules were checked against the same import closure after local
+renamings in the analytic branch. The other 65 modules and the final
+join were built from the revised sources. Kernel replay covered each
+module. The two final axiom reports list only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The dependency revisions, source hashes and instructions for a clean
+build are in \texttt{environment.json}, \texttt{S/SHA256SUMS} and
+\texttt{docs/REPRODUCIBILITY.md} in the distribution.
+
+\section{Further questions}
+The proof uses two features of the first transform, the decomposition
+into the two kernels in Proposition~\ref{product} and a relation between
+their degree shifts. Is there a corresponding sign comparison for the
+second transform? Another question is whether a direct identity for
+$M_{n+1}$ at the zeros of $M_n$ can dispense with the finite range of
+the present argument.
+
+\section*{Acknowledgements and disclosure}
+The question was motivated by the same-degree theorem of Xie and Zhang.
+AI systems contributed substantially to the proof design and derivations,
+the certificate programs, Lean formalization, literature checks,
+manuscript preparation and technical review. No independent human
+refereeing is claimed.
+
+Bowen Zuo discussed proof strategies with GPT and coordinated the research process. Xiaojuan Luo oversaw the overall research direction. Both authors consent to the authorship stated here and each takes responsibility for the entire manuscript.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

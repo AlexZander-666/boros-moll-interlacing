@@ -1,0 +1,540 @@
+\section{Rotation and truncation}\label{est:rotation}
+
+Throughout the estimates we assume $n\ge513$, $0<\phi<\pi$ and $nr>1.99$.
+Write $V_1,V_2$ for the two comparison vectors
+\[
+ \left(G_n,\frac{G_n'}{\nu}\right),\qquad
+ \left(G_n,\frac{n+3}{\nu r}(G_{n+1}-xG_n)\right),
+\]
+with the common normalization by the initial length of the Jacobi vector
+as above. Thus $|Y_0|=1$. Put $V_j=\mathbb E_\theta\int_0^\infty
+ g(p)g(q)W^n U_j\,dv$, where both $U_j$ have first component $S$ and
+\begin{align*}
+ (U_1)_2&=hJ_2-\frac n\nu r_v\sinh v\,S,\\
+ (U_2)_2&=WhJ_2+\frac{n+3}{\nu r}(Wx_v-x)S
+                -WhE\frac{2L'}{(n+1)\nu}.
+\end{align*}
+The expectation is uniform on $0\le\theta\le\pi/2$.
+All finite decimals in inequalities denote exact rationals.
+
+Let $\mathcal R(\alpha)$ denote counterclockwise rotation by $\alpha$ and put
+$w(v)=\int_0^v h(s)\,ds$. The angle $\nu r w(v)$ will be retained exactly
+in the range $y\le1/4$.
+
+\begin{lemma}\label{est:ode}
+For every $v\ge0$,
+\begin{align*}
+ |Y|&\le e^{3v},\\
+ |Y-h^{-3/2}\mathcal R(\nu r w)Y_0|&\le 1.5v e^{3v},\\
+ |Y-\mathcal R(\nu r w)Y_0|&\le 3v e^{3v}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+A dot denotes differentiation in $v$. Since $\dot\phi_v=-r_v$ and
+$\dot h=-x_vh$, the equation $C''+3\cot(\phi_v)C'+\nu^2 C=0$ gives
+\[
+ \dot Y=\begin{pmatrix}0&-\nu r_v\\ \nu r_v&3x_v\end{pmatrix}Y.
+\]
+The skew part alone generates $\mathcal R(\nu r w)$. In the rotating
+frame the remaining matrix has norm at most $3$. Thus the length is
+bounded by $e^{3v}$ and the displacement from the initial vector by
+$\int_0^v3e^{3s}\,ds\le 3ve^{3v}$. Applying the same argument to
+$h^{3/2}Y$ replaces the diagonal by $(-3x_v/2,3x_v/2)$. The corresponding
+displacement bound is $1.5ve^{1.5v}$. Multiplication by $h^{-3/2}\le
+e^{1.5v}$ proves the remaining estimate.
+\end{proof}
+
+For $s\ge0$, integration of $\tanh s\le s$ and
+$\tanh s\ge s-s^3/3$ gives
+\[
+ s^2/2-s^4/12\le\log\cosh s\le s^2/2.
+\]
+The lower bound on $\tanh s$ follows by integrating
+$1-\tanh^2 s\ge1-s^2$. Since $s\operatorname{sech}^2s\le\tanh s\le s$
+and $p^2+q^2=Av^2$, we have
+\begin{equation}\label{est:weights}
+ e^{-Av^2}\le g(p)g(q)\le1,\qquad
+ -Av^2\le\log D\le -Av^2+Av^4/6.
+\end{equation}
+Here $p^4+q^4\le Av^4$. Concavity of the logarithm and
+$e^{-2v}\le1-2v+2v^2$ imply
+\begin{equation}\label{est:T}
+ -2yv\le\log T\le -2yv+2yv^2.
+\end{equation}
+
+\begin{lemma}\label{est:tail}
+For $j=1,2$ and $0<\lambda\le2n$,
+\[
+ \lambda\int_{0.32}^\infty g(p)g(q)W^n |U_j|\,dv<0.00018
+\]
+uniformly in $\theta$.
+\end{lemma}
+\begin{proof}
+Convexity gives $D\le\operatorname{sech}^4(v/2)$. At $v=0.32$ the
+function $4\log\cosh(v/2)$ exceeds $0.05$ and its derivative exceeds
+$0.31$, by the preceding elementary bounds. Hence
+$W^n\le\exp[-n(0.05+0.31(v-0.32))]$ for $v\ge0.32$.
+By $E\le e^{2v}$ and the bound on the matrix in $J=(I+EB)Y$,
+\[
+ |J|\le (1+E(1+\nu/2))e^{3v}\le ne^{5v}.
+\]
+For $U_1$ one can use $(e^v+\sinh v)|J|$. For $U_2$ use $Wh\le1$,
+$|Wx_v-x|\le2$ and $2|L'|/((n+1)\nu)\le r_v|Y|$ to obtain
+$(1+2(1.003)/r)|J|+E|Y|$. Both bounds are at most $2n^2e^{6v}$.
+Integration gives at most
+\[
+ \frac{4n^3 e^{1.92-0.05n}}{0.31n-6}<0.00018.
+\]
+The expression decreases for $n\ge513$, as is seen by logarithmic
+differentiation. The estimate for $U_1$ also gives local domination for
+differentiating the original integral in $\phi$, since the initial
+length is locally bounded.
+\end{proof}
+
+\section{The range \texorpdfstring{$y\le1/4$}{y at most 1/4}}\label{est:small}
+
+Identify the plane with $\mathbb C$, where $\mathrm{i}^2=-1$. Define
+\[
+ \tau=\frac1{\max(\sqrt n,2ny)},\quad u=v/\tau,\quad
+ a=n\tau^2,\quad b=2ny\tau,\quad c=aA,\quad k=\nu r\tau,\quad
+ \ell=\max(1,k).
+\]
+We call $a=1$ branch A and $b=1$ branch B. Together they cover all
+parameters, since $\max(a,b)=1$. At equality either choice suffices.
+We have $\ell/\tau=\max(\sqrt n,2ny,\nu r)\le2n$.
+
+\begin{proposition}\label{est:first}
+For $y\le1/4$ put
+\[
+ Z=Y_0\ell\,\mathbb E_\theta\int_0^\infty
+       \exp(-cu^2-(b-2.5\tau)u+\mathrm{i}ku)\,du .
+\]
+Then $|(\ell/\tau)V_j-Z|<|Z|$ for $j=1,2$.
+\end{proposition}
+
+\subsection{Changing the phase variable}
+
+Until the tail is restored, take $0\le v\le0.32$.
+As $x_v\ge x\ge1/2$, integrating $\dot h=-x_vh$ yields
+$e^{-v}\le h\le e^{-xv}$. In particular,
+\begin{equation}\label{est:phase}
+ 0.405xv^2\le x(v^2/2-v^3/6)\le v-w(v)\le v^2/2 .
+\end{equation}
+Set $f(v)=e^{-nAv^2-2nyv}=e^{-cu^2-bu}$. Equations
+\eqref{est:weights} and \eqref{est:T} imply
+\[
+ 0\le\log(W^n/f(v))\le\delta,\qquad
+ \delta=c\tau^2u^4/6+b\tau u^2 .
+\]
+The monotonicity of $\sinh s/s$ gives $E=2\sinh^2(zv)\le2.08z^2v^2$.
+Write
+\[
+ \epsilon=2.08z^2v^2(1+\nu r/2),\qquad
+ P=v+Av^2+1.007\,\tau(cu^2+bu)/k.
+\]
+We claim that
+\begin{equation}\label{est:J}
+ |J-Y|\le\epsilon|Y|,\qquad
+ |U_j-J|\le P|J|+2.08z^2v^2|Y|.
+\end{equation}
+The first inequality follows from $r_v\le r$. For $U_2$ use
+$1-Wh\le v+Av^2$ and
+\[
+ \frac{n+3}{\nu r}|Wx_v-x|\le
+ \frac{n+3}{n}\frac{\tau}{k}(cu^2+bu)
+\]
+together with $(n+3)/n<1.007$. For $U_1$ we have $1-h\le v$ and
+$r_v\sinh v\le rv$, since $h\le e^{-v/2}$ and
+$\sinh v/v\le\cosh v\le e^{v^2/2}$. Cauchy--Schwarz bounds the difference
+by $v\sqrt{1+r^2}|J|$. This suffices as $r^2/2\le2y/r\le1.007b/k$.
+
+Replace $U_j$ by $h^{-3/2}\mathcal R(\nu rw)Y_0$.
+By Lemma~\ref{est:ode} and \eqref{est:J}, the resulting error after
+scaling by $\ell/\tau$ has density with respect to $du$ bounded by
+\begin{equation}\label{est:one}
+ \ell f(v)e^{\delta+3v}
+ \big(1.5v+P+\epsilon(1+P)+2.08z^2v^2\big).
+\end{equation}
+
+To compare the scalar weights, put
+\[
+ F(v)=g(p)g(q)W^nh^{-3/2},\qquad R(v)=f(v)e^{2.5v}.
+\]
+Changing variables in the target integral to $w=w(v)$ matches the
+rotations exactly and replaces the target weight by $hR(w)$.
+Since $w\le v$ and $-\log h\le v$, we have
+\begin{align*}
+ \log\frac{F(v)}{hR(w)}
+ &\le\delta+2.5(v-w)-2ny(v-w)\\
+ &\le\tau\big((1-0.405x)bu^2+c\tau u^4/6+1.25\tau u^2\big)
+   =:\tau Q(u),
+\end{align*}
+where we used \eqref{est:phase} separately on the two terms involving
+$v-w$. Consequently
+\[
+ (F-hR(w))_+\le\tau Q(u) f(v)e^{\delta+1.5v}.
+\]
+In the other direction, $F(v)\ge f(v)e^{1.5xv-Av^2}$ yields
+\[
+ R(v)-F(v)\le R(v)((1+3y)v+Av^2).
+\]
+Here and below $s_+=\max(s,0)$. With $v_0=0.32$ the identity
+\begin{align*}
+ &\int_0^{v_0}|F-hR(w)|\,dv+\int_{w(v_0)}^\infty R(s)\,ds\\
+ &\quad=2\int_0^{v_0}(F-hR(w))_+\,dv
+       +\int_0^{v_0}(R(v)-F(v))\,dv+\int_{v_0}^\infty R(v)\,dv
+\end{align*}
+follows from $|s|=2s_+-s$ and $dw=h\,dv$. This identity permits a
+one-sided comparison of weights at the displaced argument. In particular
+the bound incurs no factor of $\nu r$ from a phase difference.
+After scaling, the first two integrals on the right are bounded using
+the density
+\begin{equation}\label{est:two}
+ \ell\tau\big(2Q(u)f(v)e^{\delta+1.5v}
+           +R(v)((1+3y)u+A\tau u^2)\big).
+\end{equation}
+Since $A\ge1/2$, a tangent bound on $-nv^2/2+2.5v$ at $v_0$ gives
+\[
+ \frac{\ell}{\tau}\int_{v_0}^\infty R(v)\,dv
+ \le\frac{2n e^{0.8-0.0512n}}{0.32n-2.5}<10^{-8}.
+\]
+Together with Lemma~\ref{est:tail}, the two tails contribute less
+than $0.001$.
+
+\subsection{A finite certificate for the continuous parameters}
+
+Table~\ref{est:table} bounds the sum of the integrals of
+\eqref{est:one} and \eqref{est:two} on $0\le u\le0.32/\tau$, averaged
+over $\theta$. The last column is proved in the next subsection.
+We give the reduction to integer inequalities in detail.
+
+\begin{table}[htbp]
+\centering
+\caption{Bounds for $y\le1/4$. The cell count precedes subdivision
+in $\theta$. The error excludes the two tails.}\label{est:table}
+\begin{tabular}{ccrrr}
+\hline
+Branch & $k$ & Cells & Error bound & Projection bound\\
+\hline
+A & $[0,0.5]$   & 1   & 0.503607 & 0.53\\
+A & $[0.5,1]$   & 3   & 0.222654 & 0.53\\
+A & $[1,1.5]$   & 6   & 0.278393 & 0.30\\
+A & $[1.5,2]$   & 10  & 0.366673 & 0.40\\
+A & $[2,3]$     & 21  & 0.533593 & 0.56\\
+A & $[3,4]$     & 37  & 0.668129 & 0.69\\
+A & $[4,5]$     & 57  & 0.753282 & 0.76\\
+A & $[5,\infty)$& 100 & 0.786547 & 0.79\\
+\hline
+B & $[1.73,3]$  & 5   & 0.332869 & 0.45\\
+B & $[3,4]$     & 15  & 0.600711 & 0.66\\
+B & $[4,5]$     & 33  & 0.649055 & 0.76\\
+B & $[5,\infty)$& 100 & 0.777711 & 0.79\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Subdivision.}
+For each frequency interval $[k_0,k_1]$ in the table, subdivide $[0,1]$
+into $100$ equal closed cells for $b$ on branch A, or $a$ on branch B.
+The last interval on each branch has no upper constraint on $k$.
+Use $40$ equal subintervals of $[0,\pi/2]$ for $\theta$ and enclose
+$z^2=\sin^2\theta$ by its endpoint values. We use
+\begin{equation}\label{est:freq}
+ k^2\tau=2ab(1-y)(1+3/n)\le2.012ab,\qquad
+ \tau\le\sqrt{a/513}.
+\end{equation}
+On branch A, $y=b\tau/2$ gives $k^2\tau\ge1.955 b$. On branch B,
+\[
+ y=\frac1{2\sqrt{na}},\qquad
+ k^2=(1+3/n)\frac{1-y}{y}\ge3,\qquad
+ a\le\frac{(1+k^2)^2}{2052}.
+\]
+Thus for finite $k_1$ we can discard a cell if
+$1.955 b_0\sqrt{513}>k_1^2$ on A, or $2052a_0>(1+k_1^2)^2$ on B.
+Subscripts $0$ denote lower endpoints. These are the only exclusions.
+The upper bound for $y$ on B is the smaller of $1/4$ and
+$1/(2\sqrt{513a_0})$, with just $1/4$ used if $a_0=0$.
+
+\paragraph{Bounds on products.}
+Introduce
+\[
+ s=\ell\tau,\qquad p_*=\ell k\tau,\qquad m=\ell\tau/k.
+\]
+If $k_0>0$ one may decrease the upper bound for $\tau$ by using
+$\tau\le2.012ab/k_0^2$. For $k\ge1$ we use
+\[
+ p_*\le\min(2.012ab,k_1^2\tau),\qquad s=\sqrt{p_*\tau},
+ \qquad m=\tau,
+\]
+omitting the second entry in the minimum when $k$ is unbounded.
+For $k\le1$ we use $s=\tau$, $p_*\le k_1\tau$,
+$m=1/(\nu r)<0.51$ and also $m\le\tau/k_0$ if $k_0>0$.
+The code uses the latter bound alone when $k_0=0.5$.
+
+\paragraph{A common exponential weight.}
+For the rest of the cell calculation, positive parameters without
+subscript denote upper bounds. Write $\omega$ for the upper endpoint
+of the enclosure of $z^2$, $A=(1+\omega)/2$, $c=aA$ and
+$c_0=a_0(1+(z^2)_0)/2$. All three exponentials in
+\eqref{est:one} and \eqref{est:two} are bounded above by
+$D_*(u)=\exp(-g_*u^2-d_*u)$, with
+\[
+ (g_*,d_*)=
+ \begin{cases}
+ (0.98c_0-b\tau,b_0-3\tau),&0.98c_0>b\tau,\\
+ (0.98c_0,0.68b_0-3\tau),&0.98c_0\le b\tau.
+ \end{cases}
+\]
+Indeed, $v^2/6<0.02$ absorbs the quartic term in $\delta$ into the
+Gaussian. In the second case combine the remaining positive term
+$b\tau u^2$ with $-bu$ before bounding, using $1-v\ge0.68$.
+If $g_*<0.07$, replace it by zero and check $d_*>0$. Negative values
+of $d_*$ are allowed when $g_*>0$.
+
+After factoring out $D_*$, the sum of the two densities is bounded
+by $Q_*(u)=\sum_{i=1}^4 q_i u^i$, where
+\begin{align*}
+ q_1={}&(3.5+3y)s+1.007mb,\\
+ q_2={}&2sA\tau+1.007mc+2.08\omega(2s\tau+p_*/2)\\
+       &\quad+2s\big((1-0.405(1-2y))b+5\tau/4\big),\\
+ q_3={}&2.08\omega\tau\big(s\tau+p_*/2+1.007b(m\tau+s/2)\big),\\
+ q_4={}&2.08\omega\tau\big(A\tau(s\tau+p_*/2)
+                +1.007c(m\tau+s/2)\big)+sc\tau/3.
+\end{align*}
+To see the product terms, before taking upper bounds use
+$\ell\epsilon=2.08z^2(s\tau+p_*/2)u^2$ and
+$(s\tau+p_*/2)/k=m\tau+s/2$. This keeps the factor $m$ in the
+low-frequency cells.
+
+\paragraph{Integration by a polynomial inequality.}
+For each box the certificate supplies a quartic $P$ with positive
+leading coefficient, $j\in\{0,1\}$ and $U,V,\rho\ge0$. We check that
+all six coefficients, in degrees zero through five, of
+\begin{equation}\label{est:poly}
+ (2g_*u+d_*)P-P'-Q_*-\rho u^j(1-Uu+Vu^2)^2
+\end{equation}
+are nonnegative. Then $-(D_*P)'\ge D_*Q_*\ge0$ on $u\ge0$.
+Since $D_*P$ tends to zero at infinity, the integral of $D_*Q_*$
+over any initial interval is at most $P(0)$. No restriction on the
+signs of the intermediate coefficients of $P$ is necessary.
+
+The file \texttt{witness.txt} lists nine integers for each box, in
+table order, then increasing order of the retained cells and of the
+angle intervals. The first five entries give the coefficients of $P$
+in ascending order. The remaining entries give $j,U,V,\rho$.
+The denominators for $P$ and $\rho$ are $10^{12}$ and those for $U,V$
+are $10^9$. In \texttt{guarded.py} the functions \texttt{box},
+\texttt{target} and \texttt{check} construct the bounds and test
+\eqref{est:poly}. The verifier \texttt{exact.py} also calls a separate
+convolution in \texttt{adversarial.py}. A zero upper frequency in
+the code denotes the absence of an upper bound.
+
+For reproducibility, the angle endpoints are enclosed in
+\texttt{enclosure.py} by
+$\sin^2(i\pi/80)=(1-\cos(i\pi/40))/2$.
+Use $\pi=16\arctan(1/5)-4\arctan(1/239)$, with $44$ terms of each
+alternating series and the next term bounding the remainder.
+Use $30$ cosine terms including the constant. On $[0,\pi]$ their
+magnitudes decrease from the second term onward, so the magnitude of
+the last retained term suffices as a remainder bound. Interval
+arithmetic rounds outwards with denominator $10^{40}$. Subsequent
+bounds use rational arithmetic with outward rounding to denominator
+$10^9$ for the box data, upward rounding for the $q_i$ and downward
+rounding for $g_*,d_*$. A square root upper bound in integer units
+is obtained by taking the integer square root of the floor of the
+radicand and adding one.
+
+For each retained cell, the arithmetic mean of the $40$ values of
+$P(0)$ bounds the angular expectation because each angle interval has
+equal measure and the inequalities hold throughout the interval.
+Taking the maximum over retained cells and rounding upward to six
+decimals gives the error column of Table~\ref{est:table}.
+There are $388\cdot40=15520$ checks of \eqref{est:poly}.
+
+\subsection{A projection uniform in the angle}
+
+Write $B=b-2.5\tau$ in this subsection, and let
+\[
+ \mathcal T=\frac{k^2}{4c},\qquad
+ H(k)=\int_0^\infty e^{-cu^2-Bu+\mathrm{i}ku}\,du .
+\]
+Here $c>0$ even when the cell lower endpoint is zero. With $c,B$
+fixed, differentiation and integration by parts give
+$2cH'(k)+(k+\mathrm{i}B)H(k)=\mathrm{i}$. Gaussian decay justifies differentiation.
+It follows that
+\[
+ \frac{d}{dw}\big(k e^{-w+cw^2/k^2-\mathrm{i}Bw/k}H(k-2cw/k)\big)
+ =-\mathrm{i} e^{-w+cw^2/k^2-\mathrm{i}Bw/k}.
+\]
+Integration from $0$ to $2\mathcal T$ gives
+\begin{align}
+ k\operatorname{Im}H(k)
+  &=R-k e^{-\mathcal T}\sin(kB/(2c))H(0),\label{est:imag}\\
+ R&=\int_0^{2\mathcal T}e^{-w+cw^2/k^2}\cos(Bw/k)\,dw .\notag
+\end{align}
+
+\paragraph{Branch A, $0<k\le1$.}
+Use the real projection. Here $1/2\le c\le1$ and
+$-0.111\le B\le0$ since $1.955b\le k^2\tau$.
+For $B=0$, the real part of the integrated identity gives
+$\operatorname{Re}H(k)=e^{-\mathcal T}\sqrt{\pi/c}/2$.
+This is at least $0.68$ because
+$\log c+2\mathcal T\le c-1+1/(2c)\le1/2$ on this interval.
+The change in $H$ has modulus at most
+\[
+ \int_0^\infty e^{-cu^2-Bu}(1-e^{Bu})\,du
+ \le\int_0^\infty 0.12u e^{-0.4u^2}\,du=0.15.
+\]
+Indeed $1-e^{Bu}\le-Bu$ and
+$-0.5u^2+0.111u\le0.04-0.4u^2$, with $e^{0.04}<1.05$.
+This proves the bound $0.53$.
+
+\paragraph{The imaginary projection.}
+For the other rows of the table $\ell=k$. In \eqref{est:imag}, the
+integral with $e^{-w}$ in place of $e^{-w+cw^2/k^2}$ is at least
+\[
+ R_0=1-e^{-2\mathcal T}-(B/k)^2
+\]
+by $\cos s\ge1-s^2/2$ and $\int_0^\infty w^2e^{-w}\,dw=2$.
+We bound the possible loss from the remaining exponential factor
+and the boundary term separately.
+
+On branch A for $1\le k\le4$, the right endpoints $1.5,2,3,4$
+give upper bounds $D=0,0,0.095,0.26$ for $B$, respectively, by
+$B\le(k^2/1.955-2.5)\tau$ and $\tau\le0.0442$.
+We still have $B\ge-0.111$. Since $|B|k/(2c)\le0.26\cdot4<\pi/2$,
+the cosine is nonnegative throughout and $R\ge R_0$.
+For $B\le0$ the boundary term does not lower the estimate.
+For $B>0$ use $H(0)\le\sqrt{\pi/c}/2$ and $\sin s\le s$ for $s\ge0$.
+The loss is at most
+\[
+ D\mathcal T e^{-\mathcal T}\sqrt{\pi/c}\le0.37\cdot2.51D.
+\]
+Using $e^{-2\mathcal T}\le (1+k_0^2/16)^{-8}$ and
+$|B|/k\le0.12$ for the first three intervals, $0.10$ for the fourth,
+gives the respective lower bounds $0.30,0.40,0.56,0.69$.
+
+For $k\ge4$ on either branch, $\mathcal T\ge4$ and $0\le B\le1$ by
+\eqref{est:freq}. For $0\le w\le6$ the cosine is nonnegative since
+$Bw/k\le1.5<\pi/2$. On $6\le w\le2\mathcal T$ we use
+$cw^2/k^2\le w/2$ and $\cos(Bw/k)\ge-1$. Consequently
+\begin{align*}
+ R-R_0&\ge
+ \int_0^{2\mathcal T}\big(e^{-w+cw^2/k^2}-e^{-w}\big)\cos(Bw/k)\,dw\\
+ &\ge-\int_6^\infty e^{-w/2}\,dw=-2e^{-3}>-0.1.
+\end{align*}
+The boundary loss is bounded by
+\[
+ \sqrt{\pi\mathcal T}e^{-\mathcal T}
+ \le 0.9\mathcal T e^{-\mathcal T}<0.067 .
+\]
+Since $e^{-2\mathcal T}<0.001$, subtracting at most $1/16$ or $1/25$
+for $(B/k)^2$ gives $0.76$ for $k\ge4$ and $0.79$ for $k\ge5$.
+
+Finally, on branch B for $3\le k^2\le16$ we have $0<B\le1$ and
+\[
+ c/k^2\le(1+k^2)^2/(2052k^2)\le0.009 .
+\]
+Thus $\mathcal T\ge4$ and the same boundary bound applies. The loss in
+$R$ relative to $R_0$ is at most $16c/k^2$, since on $[0,2\mathcal T]$
+\[
+ e^{-w+cw^2/k^2}-e^{-w}\le(c/k^2)w^2e^{-w/2},
+ \qquad \int_0^\infty w^2e^{-w/2}\,dw=16.
+\]
+We get $0.45$ for $k^2\ge3$ and $0.66$ for $k\ge3$ in this range.
+Although the first branch B cell starts at $1.73$, every admissible
+frequency satisfies $k\ge\sqrt3$.
+
+\begin{proof}[Proof of Proposition~\ref{est:first}]
+For fixed $n,\phi$, choose a row of Table~\ref{est:table} containing the
+parameters. In that row the projection direction is independent of
+$\theta$. Projecting $\ell H(k)$ before taking the expectation gives
+the last column as a lower bound for $|Z|$, since $|Y_0|=1$.
+The error column plus $0.001$ is strictly smaller in every row.
+Equations \eqref{est:one} and \eqref{est:two} and the two tail bounds
+therefore prove the claim.
+\end{proof}
+
+\section{The range \texorpdfstring{$y\ge1/4$}{y at least 1/4}}\label{est:large}
+
+The linear decay from $T^n$ now localizes both integrals to a scale
+of order $1/n$. We can replace the phase directly by its linear part.
+With $u=v/\tau$, the parameters satisfy
+\[
+ \tau=\frac1{2ny}\le0.0039,\quad a=n\tau^2\le0.0078,\quad
+ k=\nu r\tau<1.74,\quad c_*=\frac1{nr}<0.51.
+\]
+Indeed $k^2=(1+3/n)(1-y)/y$.
+
+\begin{proposition}\label{est:second}
+If $y\ge1/4$, then for $j=1,2$,
+\[
+ \left|\tau^{-1}V_j-\frac{Y_0}{1-\mathrm{i}k}\right|
+       <\left|\frac{Y_0}{1-\mathrm{i}k}\right|.
+\]
+\end{proposition}
+\begin{proof}
+The comparison vector is the integral of
+$e^{-u}\mathcal R(ku)Y_0$ over $u\ge0$.
+Write $F_*=g(p)g(q)W^n$. By \eqref{est:weights} and \eqref{est:T},
+$-u\le n\log T\le-u+uv$. Thus on $0\le v\le0.04$,
+\[
+ F_*\le W^n\le e^{-0.96u},\qquad
+ |\log F_*+u|\le(\tau^2+a+\tau)u^2\le0.012u^2 .
+\]
+In particular $|F_*-e^{-u}|\le0.012u^2e^{-0.96u}$ by the mean value
+theorem. From $e^{-v}\le h\le e^v$ we obtain
+\[
+ |w-v|\le e^{0.04}v^2/2,\qquad
+ \nu r|w-v|\le0.53k\tau u^2\le0.0037u^2 .
+\]
+
+On the larger interval $0\le v\le0.32$, the estimate on $E$ gives
+\begin{align*}
+ E(1+\nu r_v/2)&\le 2.08\tau^2(1+\nu/2)u^2\le0.0083u^2,\\
+ E&\le0.00004u^2.
+\end{align*}
+Here $\tau^2\nu\le4\sqrt{1+3/n}/n$. As $|1-h|\le e^v-1$,
+$1-Wh\le v+v^2$ and $|Wx_v-x|\le v^2+2yv$, we get
+$|U_j-J|\le P_*|J|+E|Y|$ with
+\[
+ P_*=\max\left\{
+ \sqrt{(e^v-1)^2+\sinh^2v},\
+ v+v^2+1.003c_*u\left(1+\frac v{2y}\right)\right\}.
+\]
+For $v\le0.04$ this is bounded by $P_0u$, with
+$P_0=0.006+1.085c_*$. Indeed the first expression is at most
+$\sqrt2e^{0.04}v$, and $1+v/(2y)\le1.08$ in the second.
+
+Use $|J-Y|\le0.0083u^2|Y|$ and the last bound of
+Lemma~\ref{est:ode} to replace $U_j$ by
+$\mathcal R(\nu rw)Y_0$, then apply the phase and weight estimates.
+Since $3v\le0.012u$, the integrated error up to $v=0.04$ is at most
+\begin{equation}\label{est:near}
+ \int_0^\infty e^{-0.94u}
+ \big((0.012+P_0)u+0.02404u^2+0.0083P_0u^3\big)\,du .
+\end{equation}
+The quadratic coefficient is $0.012+0.0037+0.0083+0.00004$.
+For $1/4\le y\le0.9$ we have $r\ge0.6$ and $c_*<0.0033$.
+For $y\ge0.9$ use $c_*<0.51$. Substitution in \eqref{est:near},
+using $\int_0^\infty u^j e^{-\alpha u}\,du=j!/\alpha^{j+1}$ for
+$\alpha>0$, gives bounds $0.084$ and $0.741$, respectively.
+
+For $0.04\le v\le0.32$, we have $u>10$ and $W^n\le e^{-0.68u}$.
+The first expression defining $P_*$ is at most $\sqrt2 e^{0.32}v$.
+The second is bounded by
+$(1.32\cdot0.0039+1.003\cdot0.51\cdot1.64)u$, so $P_*\le0.85u$.
+The contribution of the actual integral on this interval is at most
+\[
+ \int_{10}^\infty e^{-0.66u}
+ \big((1+0.85u)(1+0.0083u^2)+0.00004u^2\big)\,du<0.050,
+\]
+by translating $u$ by $10$ and using the same moments.
+The target tail is at most $e^{-10}$, and the remaining actual tail
+is bounded by Lemma~\ref{est:tail} with $\lambda=1/\tau\le2n$.
+
+The total errors are therefore less than $0.135$ and $0.792$,
+respectively. In the first range the target has length at least
+$1/\sqrt{1+1.74^2}>0.49$. In the second, $k<0.34$ gives length
+greater than $0.94$. Both inequalities are strict.
+\end{proof}

@@ -38,6 +38,6 @@ The [frozen Lean declarations](https://github.com/AlexZander-666/boros-moll-inte
 
 ## Citation and contributions
 
-Bowen Zuo and Xiaojuan Luo (2026). *Strict Interlacing of Consecutive First Turán Transforms of the Boros–Moll Polynomials*. Version 1.0.0. See [citation metadata](CITATION.cff).
+Bowen Zuo and Xiaojuan Luo (2026). *Strict Interlacing of Consecutive First Turán Transforms of the Boros–Moll Polynomials*. Version 1.0.0. [DOI 10.5281/zenodo.25418251](https://doi.org/10.5281/zenodo.25418251). See [citation metadata](CITATION.cff).
 
 Bowen Zuo discussed proof strategies with GPT and coordinated the research process. Xiaojuan Luo oversaw the overall research direction. Both authors consent to the authorship stated here and each takes responsibility for the entire manuscript. See [AI contributions and scope of review](docs/AI-DISCLOSURE.md).

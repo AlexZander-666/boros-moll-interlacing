@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the manuscript and identify the version used for verification."
 title: "Strict Interlacing of Consecutive First Turán Transforms of the Boros–Moll Polynomials"
 version: "1.0.0"
+doi: "10.5281/zenodo.25418251"
 date-released: 2026-12-19
 repository-code: "https://github.com/AlexZander-666/boros-moll-interlacing"
 authors:
@@ -19,6 +20,7 @@ contact:
     email: luoxj@ecust.edu.cn
 preferred-citation:
   type: manuscript
+  doi: "10.5281/zenodo.25418251"
   title: "Strict Interlacing of Consecutive First Turán Transforms of the Boros–Moll Polynomials"
   year: 2026
   version: "1.0.0"

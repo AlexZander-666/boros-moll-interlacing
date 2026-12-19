@@ -1,0 +1,37 @@
+{
+  "source_manifest": "bfe05fd4b499c99687cc62771a97c4a4b3ee6bd21041d75958497c9b0572cd93",
+  "environment": "2cbbb029de58ccdc19944059abbbd984a7ba9087a6c7a7fc6846e0cff3950a94",
+  "module_index": "9e259887da5ba7b51988d7c94da0ef30f74525180409b72b57472c209c360746",
+  "earlier_manifest": "f4dd89a5d6cc542aeebfa0157eaee7de75e70ffbd6e007fd22a22b699d4330d4",
+  "local_modules": 390,
+  "finite_and_shared": 324,
+  "additional_analytic": 65,
+  "final": 1,
+  "kernel_replays": 390,
+  "compiler_warnings": 26,
+  "final_axiom_reports": [
+    "'BorosMoll.adjacent_strict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'BorosMoll.original_coefficients_and_roots' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "certificate_files": {
+    "adversarial.py": "83be86f5dfea746620763c1c3d5008558b445a0901107ad2955beb25246c262b",
+    "enclosure.py": "53b21bcc739587a645e2bb4e5c7ff375e550a9421ccc2b91dc14b78ecb6f8889",
+    "exact.py": "278bd5c4f4fd876c7e6f68dff360e605de98577e28c72d8e8741c76a45c5118b",
+    "finite-source.txt": "367b97316338c42c1fd15b7ca19ae9b28f0be77d248890a6ee2f8c9c3f8394f1",
+    "finite.py": "b10ae679615d83c4165e05bee6624054525cd2eeac60380a3a3c3c1bda79cce7",
+    "guarded.py": "2592b3026a0920ab40a3011fd99d0d3cb58db7ea49a138859895d19c05089277",
+    "pilot.py": "bde2c9db0384831136f1d59f7a4904d02bad14d581ea2f72654d1287b4007ebe",
+    "rational_intervals.txt": "6669b6a597454df393cceb81bd7e074cab805762b6879910fc433c6002ee3922",
+    "witness.txt": "cc31def77cd3bb07dbfd89dcbf2308255a275d8dfb45e9c7da550c8414d4de70"
+  },
+  "finite": {
+    "rows": 513,
+    "pairs": 512,
+    "signs": 263682
+  },
+  "moments": {
+    "strips": 388,
+    "angle_cells_per_strip": 40,
+    "cells": 15520
+  }
+}

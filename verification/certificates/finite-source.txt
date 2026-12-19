@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Exact standard-library checker; no floating point or real-rootedness input.
+Usage: python3 verify.py rational_intervals.txt --max-pair 512
+"""
+from argparse import ArgumentParser
+from functools import reduce
+from math import comb, gcd
+from pathlib import Path
+from time import perf_counter
+Q = 1 << 52
+
+def coefficients(n):
+    # Independent direct evaluation of every original weight (no recurrence).
+    w = [(1 << k)*comb(2*n-2*k,n-k)*comb(n+k,k) for k in range(n+1)]
+    a = [w[-1]]
+    for k in range(n-1,-1,-1):
+        a.append(a[-1])
+        for i in range(len(a)-2,0,-1): a[i] += a[i-1]
+        a[0] += w[k]
+    b = [a[i]**2-(a[i-1]*a[i+1] if 0<i<n else 0) for i in range(n+1)]
+    assert all(v>0 for v in b)
+    g = reduce(gcd,b)
+    return [v//g for v in b]
+
+def fullsign(c,p):
+    a,b = p-Q,p+Q
+    v,power = c[-1],1
+    for z in c[-2::-1]:
+        power *= b
+        v = a*v+z*power
+    return (v>0)-(v<0)
+
+def sign(c,p):
+    n=len(c)-1
+    rev=p<0
+    a,b = (-(p+Q),Q-p) if rev else (p-Q,p+Q)
+    cs=c if rev else c[::-1]
+    v=cs[0]
+    # Each floor division introduces error <1; |a/b|<=1 gives total <=n.
+    for z in cs[1:]: v=v*a//b+z
+    if abs(v)>n:
+        s=(v>0)-(v<0)
+        return -s if rev and n%2 else s
+    return fullsign(c,p)
+
+def verify(path,N):
+    t=perf_counter();prev=None;signs=0
+    with open(path,encoding='ascii') as f:
+        for n in range(1,N+2):
+            parts=list(map(int,f.readline().split()))
+            assert len(parts)==2*n+1 and parts[0]==n,('row',n)
+            c=coefficients(n);row=[]
+            for j in range(n):
+                a,b=parts[1+2*j:3+2*j]
+                assert -Q<a<b<Q,('bounds',n,j+1)
+                if row: assert row[-1][1]<a,('row order',n,j+1)
+                e=-1 if (n-j)%2 else 1
+                assert sign(c,a)==e,('left sign',n,j+1)
+                assert sign(c,b)==-e,('right sign',n,j+1)
+                signs+=2;row.append((a,b))
+            if prev is not None:
+                for j,(a,b) in enumerate(prev):
+                    assert row[j][1]<a<b<row[j+1][0],('interlacing',n-1,j+1)
+            prev=row
+            if n<=10 or n%100==0:print(f'row={n} signs={signs} seconds={perf_counter()-t:.6f}',flush=True)
+    print(f'PASS: original coefficients; pairs n=1..{N}; {signs} rational endpoint signs; rows 1..{N+1}.',flush=True)
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    p.add_argument('interval_file',type=Path)
+    p.add_argument('--max-pair',type=int,default=512)
+    a=p.parse_args();verify(a.interval_file,a.max_pair)
